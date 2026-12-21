@@ -52,3 +52,53 @@ if(window.gsap&&!calm){
  const vip=$('.vip')[0];if(vip&&fine){vip.addEventListener('mousemove',e=>{const r=vip.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to('.vip img',{rotateY:x*10,rotateX:-y*10,transformPerspective:900,duration:.5})});vip.addEventListener('mouseleave',()=>gsap.to('.vip img',{rotateX:0,rotateY:0,duration:.8}))}
  $('.pane img').forEach(im=>gsap.fromTo(im,{yPercent:8},{yPercent:0,ease:'none',scrollTrigger:{trigger:im.closest('.pane'),start:'top bottom',end:'center center',scrub:true}}));
 }
+
+// ===== v4 premium interactions (progressive enhancement) =====
+// Card spotlight glow follows the mouse (desktop only)
+if(fine&&!calm){$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+ c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+ c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+ // Tilt fallback when GSAP CDN is unavailable
+ if(!window.gsap){$('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),
+   x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')})}}
+// FAQ accordion: turn FAQ cards into open/close items (first open)
+$('section').forEach(sec=>{const h=$('h2',sec)[0];
+ if(!h||!/frequently asked questions/i.test(h.textContent))return;
+ $('.card',sec).forEach((card,i)=>{const q=$('h3',card)[0],a=$('p',card)[0];if(!q||!a)return;
+  card.classList.add('faq-item');a.classList.add('faq-a');
+  q.setAttribute('role','button');q.setAttribute('tabindex','0');
+  const setOpen=o=>{card.classList.toggle('open',o);q.setAttribute('aria-expanded',o);
+   a.style.maxHeight=o?a.scrollHeight+'px':'0px'};
+  setOpen(i===0);
+  const toggle=()=>setOpen(!card.classList.contains('open'));
+  q.addEventListener('click',toggle);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})})});
+// Active nav for landing pages (highlight Services)
+(()=>{const p=location.pathname.replace(/\/$/,'')||'/';
+ const landing=['/free-fire-tournament-website','/gaming-portal-development','/website-developer-pakistan'];
+ $('#menu a').forEach(a=>{const href=a.getAttribute('href');
+  if(href===p||(landing.includes(p)&&href==='/services'))a.setAttribute('aria-current','page');
+  else if(href!==p)a.removeAttribute('aria-current')})})();
+// Reveal + counter fallback if GSAP/ScrollTrigger failed to load
+if(!window.gsap||calm){
+ const els=$('.card,.pane,section h2,.marquee');
+ if(!calm&&'IntersectionObserver' in window){
+  els.forEach(e=>e.classList.add('reveal'));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+  // safety: never leave content invisible
+  setTimeout(()=>els.forEach(e=>e.classList.add('in')),3500);
+ }
+ $('[data-count]').forEach(e=>{const n=+e.dataset.count;
+  if(calm||!('IntersectionObserver' in window)){e.textContent=n+'+';return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.disconnect();
+   const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1600);
+    e.textContent=Math.round(n*(1-Math.pow(1-k,3)))+'+';if(k<1)requestAnimationFrame(tick)})(t0)}),{threshold:.4});
+  io.observe(e)});
+}
+// Safety net: if GSAP hid reveal items but ScrollTrigger never fires, force visible
+if(window.gsap&&!calm){setTimeout(()=>{$('.card,.pane,section h2,.marquee').forEach(e=>{
+ const r=e.getBoundingClientRect();
+ if(r.top<innerHeight&&getComputedStyle(e).opacity==='0')gsap.to(e,{opacity:1,y:0,duration:.4,overwrite:'auto'})})},4000)}
