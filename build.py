@@ -1,7 +1,7 @@
 import json,datetime
 # Real domain not chosen yet: empty SITE gives root-relative canonical/og/sitemap URLs.
 # Once hosting/domain is final, set SITE="https://your-real-domain" and rerun: python3 build.py
-SITE=""
+SITE="https://hammad-portfolio-sandy.vercel.app"
 PAGES=[("index","Hammad Asghar | Full-Stack Web Developer","Full-stack web developer building gaming portals, investment websites and ads and reward platforms."),
 ("about","About Hammad Asghar | BSIT Student & Developer","BSIT student and professional web developer."),
 ("services","Web Development Services | Hammad Asghar","Gaming portals, business and investment websites, ads and reward platforms."),
