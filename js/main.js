@@ -36,7 +36,7 @@ if(fine){const d=$('.dot')[0],r=$('.ring')[0];let x=0,y=0,rx=0,ry=0;
  $('a,button,.card').forEach(e=>{e.addEventListener('mouseenter',()=>r.classList.add('big'));e.addEventListener('mouseleave',()=>r.classList.remove('big'))})}
 // particles (lighter on phones)
 const cv=$('#bg')[0];if(cv&&!calm){const c=cv.getContext('2d');let W,H,P=[];const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(fine?70:28,W/20)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))};rs();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(rs,200)});
- (function f(){if(!document.hidden){c.clearRect(0,0,W,H);P.forEach((p,i)=>{p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;c.fillStyle=i%5?'rgba(129,140,248,.8)':'rgba(56,189,248,.9)';c.fillRect(p.x,p.y,2,2);for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){c.strokeStyle=`rgba(99,102,241,${.2*(1-d/130)})`;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}}})}requestAnimationFrame(f)})()}
+ (function f(){if(!document.hidden){c.clearRect(0,0,W,H);P.forEach((p,i)=>{p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;c.fillStyle=i%5?'rgba(129,140,248,.8)':'rgba(245,185,66,.95)';c.fillRect(p.x,p.y,2,2);for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){c.strokeStyle=`rgba(99,102,241,${.2*(1-d/130)})`;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}}})}requestAnimationFrame(f)})()}
 // contact form: validate, then open WhatsApp with the message prefilled
 const f=$('#contact-form')[0];if(f){f.addEventListener('submit',e=>{e.preventDefault();let ok=true;$('.err',f).forEach(x=>x.remove());
  [...f.elements].filter(i=>i.required).forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));if(bad){ok=false;i.insertAdjacentHTML('afterend','<span class="err">Please enter a valid '+i.name+'.</span>')}});
@@ -53,16 +53,7 @@ if(window.gsap&&!calm){
  $('.pane img').forEach(im=>gsap.fromTo(im,{yPercent:8},{yPercent:0,ease:'none',scrollTrigger:{trigger:im.closest('.pane'),start:'top bottom',end:'center center',scrub:true}}));
 }
 
-// ===== v4 premium interactions (progressive enhancement) =====
-// Card spotlight glow follows the mouse (desktop only)
-if(fine&&!calm){$('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
- c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
- c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
- // Tilt fallback when GSAP CDN is unavailable
- if(!window.gsap){$('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),
-   x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`});
-  c.addEventListener('mouseleave',()=>c.style.transform='')})}}
+// ===== restored design interactions (FAQ, nav, reveal fallback) =====
 // FAQ accordion: turn FAQ cards into open/close items (first open)
 $('section').forEach(sec=>{const h=$('h2',sec)[0];
  if(!h||!/frequently asked questions/i.test(h.textContent))return;

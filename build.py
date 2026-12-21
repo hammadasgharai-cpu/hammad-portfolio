@@ -36,11 +36,11 @@ def _page(slug,title,desc,body,kw="Hammad Asghar, full-stack web developer Pakis
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="keywords" content="{kw}"><meta name="author" content="Hammad Asghar"><meta name="robots" content="{robots}"><meta name="geo.region" content="PK"><meta name="google-site-verification" content="pU1jBd8aUZEdHpuIfQInfV38as65Zt8NfG42TGM4coc" /><link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hammad Asghar - Full-Stack Web Developer"><meta property="og:locale" content="en_PK"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/assets/images/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hammad Asghar, full-stack web developer in Pakistan"><meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg"><meta name="twitter:image:alt" content="Hammad Asghar, full-stack web developer in Pakistan"><meta name="theme-color" content="#0b1220">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{SITE}/assets/images/og-image.jpg"><meta name="twitter:image:alt" content="Hammad Asghar, full-stack web developer in Pakistan"><meta name="theme-color" content="#04061a">
 <link rel="icon" type="image/svg+xml" href="{favicon}"><link rel="apple-touch-icon" href="/assets/images/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="preload" href="/css/styles.css?v=pro4" as="style">{"<link rel=\"preload\" href=\"/assets/images/about-vip.webp\" as=\"image\" type=\"image/webp\" fetchpriority=\"high\">" if slug=="index" else ""}<link rel="stylesheet" href="/css/styles.css?v=pro4"><script type="application/ld+json">{ld}</script></head>
+<link rel="preload" href="/css/styles.css?v=restore5" as="style">{"<link rel=\"preload\" href=\"/assets/images/about-vip.webp\" as=\"image\" type=\"image/webp\" fetchpriority=\"high\">" if slug=="index" else ""}<link rel="stylesheet" href="/css/styles.css?v=restore5"><script type="application/ld+json">{ld}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="loader" aria-hidden="true"><i></i></div><div class="progress" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><canvas id="bg" aria-hidden="true"></canvas><div class="dot"></div><div class="ring"></div>
 <header class="nav"><div class="container"><a class="logo" href="/">Hammad<span class="grad-text">.dev</span></a><button class="burger" type="button" aria-controls="menu" aria-expanded="false">Menu</button><nav aria-label="Primary"><ul id="menu">{nav}</ul></nav></div></header>
 <main id="main">{body}</main>
@@ -55,7 +55,7 @@ def _page(slug,title,desc,body,kw="Hammad Asghar, full-stack web developer Pakis
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script type="module" src="/js/main.js?v=pro4"></script></body></html>'''
+<script type="module" src="/js/main.js?v=restore5"></script></body></html>'''
 import re
 def page(slug,title,desc,body,kw="Hammad Asghar, full-stack web developer Pakistan",faq=None,service=None):
     h=_page(slug,title,desc,body,kw,faq,service)
