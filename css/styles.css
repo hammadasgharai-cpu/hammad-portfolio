@@ -405,3 +405,22 @@ header.nav.scrolled .container{background:rgba(5,5,5,.94)}
 .skills-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .skill h3{color:var(--indigo);margin-bottom:.5rem}
 @media(max-width:860px){.portrait-wrap{min-height:0;margin-top:.5rem}.portrait-wrap img{width:min(380px,88%)}.about-grid{grid-template-columns:1fr}.about-photo-small{right:8px}}
+
+/* --- Old VIP crown logo restored: front display + header logo --- */
+.logo-pic{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#050505;border:2px solid rgba(212,175,55,.9);box-shadow:0 0 0 3px rgba(198,242,78,.18),0 0 18px rgba(198,242,78,.35)}
+.site-footer .logo-pic{width:54px;height:54px}
+.vip-wrap{position:relative;display:grid;place-items:center;align-self:center;padding:1rem 0 2.6rem}
+.vip-wrap::before{content:"";position:absolute;width:min(560px,96%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(198,242,78,.30),rgba(212,175,55,.14) 46%,transparent 70%);filter:blur(18px)}
+.vip-ring{position:relative;width:min(500px,92%);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(from 210deg,#c6f24e,#d4af37,#7a5c00,#c6f24e,#f6e27a,#c6f24e);box-shadow:0 34px 90px rgba(0,0,0,.70),0 0 70px rgba(198,242,78,.34),0 0 34px rgba(212,175,55,.30);animation:vipfloat 6s ease-in-out infinite}
+.vip-ring::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1.5px solid rgba(198,242,78,.45);border-top-color:rgba(212,175,55,.9);border-bottom-color:transparent;animation:vipspin 18s linear infinite;pointer-events:none}
+.vip-ring picture,.vip-ring img{display:block;width:100%;height:100%}
+.vip-ring img{border-radius:50%;object-fit:cover;background:#fff;border:4px solid #050505}
+@keyframes vipfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes vipspin{to{transform:rotate(360deg)}}
+.vip-wrap .portrait-tag{bottom:0}
+.about-logo-card{position:relative;display:grid;place-items:center;gap:.35rem;text-align:center;padding:2rem 1.4rem;border-radius:24px;background:radial-gradient(420px 300px at 50% 0%,rgba(198,242,78,.16),transparent 65%),rgba(255,255,255,.035);border:1px solid rgba(198,242,78,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.about-logo-card img{width:min(300px,78%);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#fff;border:3px solid rgba(212,175,55,.9);box-shadow:0 0 0 6px rgba(198,242,78,.12),0 0 44px rgba(198,242,78,.28)}
+.about-logo-card b{font:700 1.35rem 'Space Grotesk',sans-serif;color:#fff;margin-top:.7rem}
+.about-logo-card span{color:var(--indigo);font-weight:600;font-size:.92rem}
+@media(max-width:860px){.vip-wrap{padding-top:.4rem}.vip-ring{width:min(360px,88%)}.logo-pic{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.vip-ring,.vip-ring::after{animation:none}}
